@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b4a">
+<title>Prepare 6 • Travel & Transport</title>
+
+<style>
+:root {
+ --navy:#142b4a;
+ --blue:#2764d8;
+ --teal:#08a49a;
+ --pink:#db4596;
+ --bg:#edf3fb;
+ --muted:#64748b;
+ --green:#158454;
+ --red:#c33f50;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:var(--bg);
+ color:#1b2f4a;
+ font-family:Arial,Helvetica,sans-serif;
+}
+header {
+ background:linear-gradient(125deg,#142b4a,#235c91);
+ color:white;
+ padding:22px 16px 25px;
+ border-radius:0 0 25px 25px;
+}
+.top,.hero,main {max-width:900px;margin:auto}
+.top {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+.brand {font-weight:900;letter-spacing:.6px}
+.pill {
+ border:1px solid #ffffff55;
+ background:#ffffff1c;
+ border-radius:30px;
+ padding:7px 11px;
+ font-size:12px;
+}
+h1 {
+ font-size:clamp(27px,7vw,42px);
+ line-height:1.08;
+ margin:20px 0 7px;
+}
+.hero p {
+ color:#dcecff;
+ margin:0;
+ font-size:15px;
+ line-height:1.5;
+}
+main {padding:14px 12px 40px}
+.tabs {
+ display:flex;
+ gap:8px;
+ overflow:auto;
+ padding:3px 1px 13px;
+}
+.tabs button {
+ white-space:nowrap;
+ border:0;
+ border-radius:22px;
+ padding:11px 14px;
+ font-weight:800;
+ color:#1d3c67;
+ background:#dce8f8;
+}
+.tabs button.active {background:var(--navy);color:white}
+.card {
+ background:white;
+ border:1px solid #dce6f2;
+ border-radius:20px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 5px 17px #18375b0b;
+ scroll-margin-top:12px;
+}
+h2 {font-size:21px;margin:0 0 6px}
+.lead {
+ font-size:14px;
+ color:var(--muted);
+ line-height:1.5;
+ margin:0 0 14px;
+}
+.n {
+ display:inline-grid;
+ place-items:center;
+ background:#e5efff;
+ color:#245cc2;
+ width:30px;
+ height:30px;
+ border-radius:10px;
+ margin-right:7px;
+}
+.wordbank {
+ background:#eff8f8;
+ border:1px solid #bde5e2;
+ border-radius:13px;
+ padding:12px;
+ font-weight:800;
+ line-height:1.9;
+ margin-bottom:14px;
+}
+.taskgrid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.task {
+ background:#f5f8fc;
+ border-radius:13px;
+ padding:12px;
+ min-width:0;
+}
+.task b {display:block;margin-bottom:7px}
+.task p {
+ margin:0;
+ line-height:1.35;
+ font-size:18px;
+ font-weight:800;
+ color:#263f5c;
+}
+.phrase-layout {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px 8px;
+ align-items:center;
+ margin-top:10px;
+}
+.phrase {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ min-height:43px;
+ padding:8px 5px;
+ background:#eaf1fb;
+ border:1px solid #d5e2f3;
+ border-radius:10px;
+ font-size:17px;
+ font-weight:800;
+ line-height:1.25;
+ overflow-wrap:anywhere;
+}
+.phrase.single {grid-column:1/-1}
+.task .phrase-layout select {
+ grid-column:1/-1;
+ width:100%;
+ min-height:49px;
+ font-size:16px;
+ font-weight:700;
+ text-align:center;
+}
+select,input,textarea {
+ font:inherit;
+ color:#193452;
+ background:white;
+ border:2px solid #d7e2ef;
+ border-radius:11px;
+ padding:11px;
+ min-height:44px;
+ max-width:100%;
+}
+select {width:100%}
+select:focus,input:focus,textarea:focus {
+ outline:3px solid #c8dcff;
+ border-color:#5b8ce8;
+}
+.btn {
+ border:0;
+ border-radius:12px;
+ background:var(--blue);
+ color:white;
+ font-weight:900;
+ padding:13px 17px;
+ min-height:45px;
+ cursor:pointer;
+}
+.btn.teal {background:#0b8e7e}
+.btn:disabled {opacity:.6;cursor:wait}
+.actions {
+ display:flex;
+ gap:9px;
+ align-items:center;
+ flex-wrap:wrap;
+ margin-top:14px;
+}
+.score {
+ background:#fff4d5;
+ color:#805600;
+ font-weight:900;
+ border-radius:25px;
+ padding:9px 13px;
+}
+.feedback {min-height:22px;font-weight:800;margin-top:10px}
+.good {color:var(--green)}
+.bad {color:var(--red)}
+.audio {
+ background:#f0f6ff;
+ border-radius:14px;
+ padding:13px;
+ margin:12px 0;
+}
+.audio strong {display:block;margin-bottom:7px}
+.audio audio {width:100%;height:42px}
+.pairs {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+.pair {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:7px;
+ background:#f5f8fc;
+ padding:9px 11px;
+ border-radius:12px;
+ font-weight:800;
+}
+.pair span {min-width:0}
+.pair select {
+ width:56%;
+ min-width:100px;
+ padding:8px;
+}
+.listening-sheet {
+ display:block;
+ width:100%;
+ height:auto;
+ border:1px solid #dce6f2;
+ border-radius:13px;
+ margin:8px 0 14px;
+}
+.photo-grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+}
+.photo {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:9px;
+ background:#f5f8fc;
+ border-radius:12px;
+ padding:9px 11px;
+ font-weight:800;
+}
+.letter {
+ background:var(--pink);
+ color:white;
+ font-weight:900;
+ border-radius:6px;
+ padding:5px 10px;
+}
+.qbox {
+ background:#f5f8fc;
+ border-radius:13px;
+ padding:13px;
+ margin:10px 0;
+}
+.student-box {
+ background:#f0f6ff;
+ border:1px solid #cbdcf4;
+ border-radius:15px;
+ padding:15px;
+ margin-bottom:14px;
+}
+.student-box h2 {margin-bottom:12px}
+.student-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.student-grid input {width:100%}
+.student-grid .full {grid-column:1/-1}
+.submit-box {
+ background:linear-gradient(135deg,#e9f5ff,#e9f9f5);
+ border:1px solid #cbdcf4;
+ border-radius:18px;
+ padding:18px;
+ text-align:center;
+ margin-top:16px;
+}
+.submit-box p {
+ color:#526780;
+ font-size:14px;
+ line-height:1.5;
+}
+.submit-btn {
+ background:linear-gradient(120deg,#087e80,#0b9d83);
+ color:white;
+ border:0;
+ border-radius:13px;
+ padding:15px 25px;
+ font-weight:900;
+ font-size:16px;
+ cursor:pointer;
+ min-height:50px;
+ width:100%;
+}
+.submit-message {
+ margin-top:12px;
+ font-weight:800;
+ line-height:1.5;
+}
+@media(min-width:650px) {
+ .taskgrid {grid-template-columns:repeat(3,1fr)}
+ .photo-grid {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:390px) {
+ .card {padding:14px}
+ .taskgrid {grid-template-columns:1fr}
+ .task {padding:14px}
+ .phrase {font-size:18px;min-height:46px}
+ .task .phrase-layout select {font-size:17px}
+ .pair {font-size:14px}
+ .student-grid {grid-template-columns:1fr}
+ .student-grid .full {grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="top">
+  <div class="brand">✦ PREPARE 6</div>
+  <div class="pill">TRANSPORT CHALLENGE</div>
+ </div>
+ <div class="hero">
+  <h1>Travel & Transport</h1>
+  <p>Vocabulary • Pronunciation • Listening<br>
+  Виконуй завдання та перевіряй свої відповіді.</p>
+ </div>
+</header>
+
+<main>
+<nav class="tabs">
+ <button class="active" data-go="vocab">📘 Vocabulary</button>
+ <button data-go="pron">🔊 Pronunciation</button>
+ <button data-go="listen">🎧 Listening</button>
+</nav>
+
+<!-- EXERCISE 1: VOCABULARY -->
+<section class="card" id="vocab">
+<h2><span class="n">1</span>Vocabulary: travel verbs</h2>
+<p class="lead">
+Подивись на словосполучення та обери дієслово, яке правильно їх доповнює. Кожне дієслово використай лише один раз.
+</p>
+<div class="wordbank">
+arrive • catch • get on / off • pack • take • travel by
+</div>
+<div class="taskgrid" id="vocabTasks">
+ <div class="task">
+  <b>1</b>
+  <div class="phrase-layout">
+   <span class="phrase">a photo</span>
+   <span class="phrase">a long time</span>
+   <select aria-label="Answer 1"><option value="">Choose a verb</option></select>
+   <span class="phrase">a train</span>
+   <span class="phrase">a bus</span>
+  </div>
+ </div>
+ <div class="task">
+  <b>2</b>
+  <div class="phrase-layout">
+   <span class="phrase single">your things</span>
+   <select aria-label="Answer 2"><option value="">Choose a verb</option></select>
+   <span class="phrase single">a suitcase</span>
+  </div>
+ </div>
+ <div class="task">
+  <b>3</b>
+  <div class="phrase-layout">
+   <span class="phrase">a bus</span>
+   <span class="phrase">a train</span>
+   <select aria-label="Answer 3"><option value="">Choose a verb</option></select>
+   <span class="phrase">a bicycle</span>
+   <span class="phrase">a plane</span>
+  </div>
+ </div>
+ <div class="task">
+  <b>4</b>
+  <div class="phrase-layout">
+   <span class="phrase">car</span>
+   <span class="phrase">bicycle</span>
+   <select aria-label="Answer 4"><option value="">Choose a verb</option></select>
+   <span class="phrase">train</span>
+   <span class="phrase">bus</span>
+  </div>
+ </div>
+ <div class="task">
+  <b>5</b>
+  <div class="phrase-layout">
+   <span class="phrase single">at the airport</span>
+   <select aria-label="Answer 5"><option value="">Choose a verb</option></select>
+   <span class="phrase single">in the city</span>
+  </div>
+ </div>
+ <div class="task">
+  <b>6</b>
+  <div class="phrase-layout">
+   <span class="phrase">a train</span>
+   <span class="phrase">a ferry</span>
+   <select aria-label="Answer 6"><option value="">Choose a verb</option></select>
+   <span class="phrase">a flight</span>
+   <span class="phrase">a bus</span>
+  </div>
+ </div>
+</div>
+<div class="actions">
+ <button class="btn" id="checkVocab">Check answers</button>
+ <span class="score" id="scoreVocab">0 / 6</span>
+</div>
+<div class="feedback" id="feedVocab"></div>
+</section>
+
+<!-- EXERCISE 2: PRONUNCIATION -->
+<section class="card" id="pron">
+<h2><span class="n">2</span>Pronunciation: sounds and spelling</h2>
+<p class="lead">
+З'єднай слова, у яких однаковий голосний звук. Обери пару для кожного слова з лівого стовпчика.
+</p>
+<div class="pairs" id="pairTasks"></div>
+<div class="actions">
+ <button class="btn" id="checkPairs">Check answers</button>
+ <span class="score" id="scorePairs">0 / 8</span>
+</div>
+<div class="feedback" id="feedPairs"></div>
+</section>
+
+<!-- EXERCISE 3: LISTENING -->
+<section class="card" id="listen">
+<h2><span class="n">3</span>Listening: Marion's journey</h2>
+<p class="lead">
+Прослухай Track 59. Розташуй фотографії в тому порядку, у якому Marion згадує транспорт. Для зайвої фотографії обери “Not needed”.
+</p>
+<div class="audio">
+ <strong>🎧 Track 59 — Marion's journey</strong>
+ <audio controls preload="none" src="track-59.mp3">
+ Ваш браузер не підтримує аудіо.
+ </audio>
+</div>
+<img
+ class="listening-sheet"
+ src="listening-photos.jpg"
+ alt="Шість фотографій транспорту A–F з підручника"
+>
+<p class="lead">
+Впиши порядок, у якому транспорт згадується в аудіо. Для зайвої фотографії обери “Not needed”.
+</p>
+<div class="photo-grid" id="photoTasks">
+ <div class="photo"><span class="letter">A</span><select aria-label="Order photo A"><option value="">Order</option></select></div>
+ <div class="photo"><span class="letter">B</span><select aria-label="Order photo B"><option value="">Order</option></select></div>
+ <div class="photo"><span class="letter">C</span><select aria-label="Order photo C"><option value="">Order</option></select></div>
+ <div class="photo"><span class="letter">D</span><select aria-label="Order photo D"><option value="">Order</option></select></div>
+ <div class="photo"><span class="letter">E</span><select aria-label="Order photo E"><option value="">Order</option></select></div>
+ <div class="photo"><span class="letter">F</span><select aria-label="Order photo F"><option value="">Order</option></select></div>
+</div>
+<div class="actions">
+ <button class="btn" id="checkListening">Check order</button>
+ <span class="score" id="scoreListening">0 / 6</span>
+</div>
+<div class="feedback" id="feedListening"></div>
+</section>
+
+<!-- STUDENT INFORMATION -->
+<section class="card">
+ <div class="student-box">
+  <h2>👩‍🎓 Student information</h2>
+  <p class="lead">Перед відправленням роботи заповни свої дані.</p>
+  <div class="student-grid">
+   <input type="text" id="studentName" placeholder="Ім'я" autocomplete="given-name" required>
+   <input type="text" id="studentSurname" placeholder="Прізвище" autocomplete="family-name" required>
+   <input type="text" id="studentClass" class="full" placeholder="Клас (наприклад, 6-А)" required>
+  </div>
+ </div>
+ <div class="submit-box">
+  <h2>📨 Надіслати відповіді</h2>
+  <p>Перевір, чи заповнив/заповнила свої дані, та натисни кнопку. Твої відповіді будуть надіслані вчителю.</p>
+  <button class="submit-btn" id="submitWork">НАДІСЛАТИ ВІДПОВІДІ</button>
+  <div class="submit-message" id="submitMessage" aria-live="polite"></div>
+ </div>
+</section>
+
+<footer style="text-align:center;color:#708198;font-size:12px;padding:6px">
+Prepare 6 • Travel & Transport • Good luck!
+</footer>
+</main>
+
+<script>
+// GOOGLE APPS SCRIPT
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyJP16292zgWeZqgXTTT6qcj5f7qyPPu714--04WLavGaSfNxZbjQoVk58W99X8u0AW/exec";
+
+// EXERCISE 1: VOCABULARY
+const verbs = [
+ "arrive",
+ "catch",
+ "get on / off",
+ "pack",
+ "take",
+ "travel by"
+];
+
+document.querySelectorAll("#vocabTasks select").forEach(s => {
+ verbs.forEach(v => s.add(new Option(v,v)));
+});
+
+const vocabKey = [
+ "take",
+ "pack",
+ "get on / off",
+ "travel by",
+ "arrive",
+ "catch"
+];
+
+document.getElementById("checkVocab").onclick = () => {
+ let n = 0;
+ document.querySelectorAll("#vocabTasks select").forEach((s,i) => {
+  let ok = s.value === vocabKey[i];
+  if(ok) n++;
+  s.style.borderColor = ok ? "#158454" : "#c33f50";
+ });
+ document.getElementById("scoreVocab").textContent = `${n} / 6`;
+ let f = document.getElementById("feedVocab");
+ f.className = "feedback " + (n===6 ? "good" : "bad");
+ f.textContent = n===6
+  ? "Excellent! Усі відповіді правильні."
+  : "Перевір відповіді, позначені червоним.";
+};
+
+// EXERCISE 2: PRONUNCIATION
+const pairs = [
+ ["met","slept"],
+ ["coach","phone"],
+ ["caught","bought"],
+ ["map","catch"],
+ ["plane","station"],
+ ["journey","work"],
+ ["flew","group"],
+ ["passport","car"]
+];
+
+const pairRoot = document.getElementById("pairTasks");
+
+pairs.forEach(([word,answer]) => {
+ let d = document.createElement("label");
+ d.className = "pair";
+
+ let span = document.createElement("span");
+ span.textContent = word;
+
+ let s = document.createElement("select");
+ s.setAttribute("aria-label",`Pair for ${word}`);
+ s.add(new Option("Choose pair",""));
+
+ // Учень обирає слово з правого стовпчика
+ pairs.forEach(([left,right]) => {
+  s.add(new Option(right,right));
+ });
+
+ d.appendChild(span);
+ d.appendChild(s);
+ pairRoot.appendChild(d);
+});
+
+document.getElementById("checkPairs").onclick = () => {
+ let n = 0;
+ [...pairRoot.querySelectorAll("select")].forEach((s,i) => {
+  let ok = s.value === pairs[i][1];
+  if(ok) n++;
+  s.style.borderColor = ok ? "#158454" : "#c33f50";
+ });
+ document.getElementById("scorePairs").textContent = `${n} / 8`;
+ let f = document.getElementById("feedPairs");
+ f.className = "feedback " + (n===8 ? "good" : "bad");
+ f.textContent = n===8
+  ? "Great pronunciation work!"
+  : "Є помилки — спробуй ще раз.";
+};
+
+// EXERCISE 3: LISTENING
+const orderKey = {
+ A:"4",
+ B:"2",
+ C:"1",
+ D:"Not needed",
+ E:"3",
+ F:"5"
+};
+
+document.querySelectorAll("#photoTasks select").forEach(s => {
+ ["1","2","3","4","5","Not needed"].forEach(v => s.add(new Option(v,v)));
+});
+
+document.getElementById("checkListening").onclick = () => {
+ let n = 0;
+ [...document.querySelectorAll("#photoTasks select")].forEach(s => {
+  let letter = s.closest(".photo").querySelector(".letter").textContent;
+  let ok = s.value === orderKey[letter];
+  if(ok) n++;
+  s.style.borderColor = ok ? "#158454" : "#c33f50";
+ });
+ document.getElementById("scoreListening").textContent = `${n} / 6`;
+ let f = document.getElementById("feedListening");
+ f.className = "feedback " + (n===6 ? "good" : "bad");
+ f.textContent = n===6
+  ? "Well done! Послідовність правильна."
+  : "Перевір порядок фотографій. Одна фотографія зайва.";
+};
+
+// TABS
+document.querySelectorAll(".tabs button").forEach(b => {
+ b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById(b.dataset.go).scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+ };
+});
+
+// ПІДРАХУНОК РЕЗУЛЬТАТІВ
+function calculateResults() {
+ const vocabAnswers = [
+  ...document.querySelectorAll("#vocabTasks select")
+ ].map(s => s.value);
+
+ const pairAnswers = [
+  ...pairRoot.querySelectorAll("select")
+ ].map(s => s.value);
+
+ const listeningAnswers = {};
+
+ document.querySelectorAll("#photoTasks .photo").forEach(p => {
+  const letter = p.querySelector(".letter").textContent;
+  listeningAnswers[letter] = p.querySelector("select").value;
+ });
+
+ let vocabScore = vocabAnswers.filter((v,i) => v === vocabKey[i]).length;
+ let pairScore = pairAnswers.filter((v,i) => v === pairs[i][1]).length;
+ let listeningScore = Object.keys(orderKey).filter(
+  letter => listeningAnswers[letter] === orderKey[letter]
+ ).length;
+
+ return {
+  vocabAnswers,
+  pairAnswers,
+  listeningAnswers,
+  vocabScore,
+  pairScore,
+  listeningScore,
+  totalScore: vocabScore + pairScore + listeningScore,
+  maxScore: 20
+ };
+}
+
+// НАДСИЛАННЯ РОБОТИ
+document.getElementById("submitWork").onclick = async () => {
+ const name = document.getElementById("studentName").value.trim();
+ const surname = document.getElementById("studentSurname").value.trim();
+ const studentClass = document.getElementById("studentClass").value.trim();
+ const message = document.getElementById("submitMessage");
+
+ if(!name || !surname || !studentClass) {
+  message.className = "submit-message bad";
+  message.textContent = "Заповни ім'я, прізвище та клас.";
+  return;
+ }
+
+ const results = calculateResults();
+
+ const payload = {
+  name:name,
+  surname:surname,
+  class:studentClass,
+  score: results.totalScore + " / " + results.maxScore,
+  answers: {
+   vocabulary:results.vocabAnswers,
+   vocabularyScore:results.vocabScore,
+   pronunciation:results.pairAnswers,
+   pronunciationScore:results.pairScore,
+   listening:results.listeningAnswers,
+   listeningScore:results.listeningScore
+  }
+ };
+
+ const button = document.getElementById("submitWork");
+ button.disabled = true;
+ button.textContent = "НАДСИЛАННЯ...";
+ message.className = "submit-message";
+ message.textContent = "Надсилаємо твою роботу...";
+
+ try {
+  await fetch(SCRIPT_URL, {
+   method:"POST",
+   mode:"no-cors",
+   headers:{"Content-Type":"text/plain;charset=UTF-8"},
+   body:JSON.stringify(payload)
+  });
+
+  message.className = "submit-message good";
+  message.textContent = "Дякуємо! Роботу надіслано вчителю. ❤️";
+  button.textContent = "РОБОТУ НАДІСЛАНО";
+ } catch(error) {
+  message.className = "submit-message bad";
+  message.textContent =
+   "Не вдалося надіслати роботу. Перевір підключення до Інтернету та спробуй ще раз.";
+  button.disabled = false;
+  button.textContent = "НАДІСЛАТИ ВІДПОВІДІ";
+ }
+};
+</script>
+</body>
+</html>
