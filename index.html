@@ -497,6 +497,10 @@ Prepare 6 • Travel & Transport • Good luck!
 </main>
 
 <script>
+// GOOGLE APPS SCRIPT (таблиця)
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyJP16292zgWeZqgXTTT6qcj5f7qyPPu714--04WLavGaSfNxZbjQoVk58W99X8u0AW/exec";
+
 // EXERCISE 1: VOCABULARY
 const verbs = [
  "arrive",
@@ -711,6 +715,15 @@ document.getElementById("submitWork").onclick = async () => {
 Відповіді (лексика): ${results.vocabAnswers.join(", ")}
 Відповіді (вимова): ${results.pairAnswers.join(", ")}
 Відповіді (аудіювання): ${Object.entries(results.listeningAnswers).map(([k,v]) => k + "=" + v).join(", ")}`;
+
+  try {
+   await fetch(SCRIPT_URL, {
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify(payload)
+   });
+  } catch(e) {}
 
   const res = await fetch("/api/send", {
    method:"POST",
