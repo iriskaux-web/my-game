@@ -712,7 +712,7 @@ document.getElementById("submitWork").onclick = async () => {
 Відповіді (вимова): ${results.pairAnswers.join(", ")}
 Відповіді (аудіювання): ${Object.entries(results.listeningAnswers).map(([k,v]) => k + "=" + v).join(", ")}`;
 
-  const res = await fetch("/.netlify/functions/send", {
+  const res = await fetch("/api/send", {
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({ text })
