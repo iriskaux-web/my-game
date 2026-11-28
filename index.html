@@ -497,10 +497,6 @@ Prepare 6 • Travel & Transport • Good luck!
 </main>
 
 <script>
-// GOOGLE APPS SCRIPT
-const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbyJP16292zgWeZqgXTTT6qcj5f7qyPPu714--04WLavGaSfNxZbjQoVk58W99X8u0AW/exec";
-
 // EXERCISE 1: VOCABULARY
 const verbs = [
  "arrive",
@@ -703,12 +699,26 @@ document.getElementById("submitWork").onclick = async () => {
  message.textContent = "Надсилаємо твою роботу...";
 
  try {
-  await fetch(SCRIPT_URL, {
+  const text =
+`📝 Нова робота
+Учень: ${surname} ${name}, ${studentClass}
+Результат: ${payload.score}
+
+Лексика: ${results.vocabScore}
+Вимова: ${results.pairScore} / 8
+Аудіювання: ${results.listeningScore} / 6
+
+Відповіді (лексика): ${results.vocabAnswers.join(", ")}
+Відповіді (вимова): ${results.pairAnswers.join(", ")}
+Відповіді (аудіювання): ${Object.entries(results.listeningAnswers).map(([k,v]) => k + "=" + v).join(", ")}`;
+
+  const res = await fetch("/.netlify/functions/send", {
    method:"POST",
-   mode:"no-cors",
-   headers:{"Content-Type":"text/plain;charset=UTF-8"},
-   body:JSON.stringify(payload)
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({ text })
   });
+
+  if(!res.ok) throw new Error("send failed");
 
   message.className = "submit-message good";
   message.textContent = "Дякуємо! Роботу надіслано вчителю. ❤️";
